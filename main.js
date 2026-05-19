@@ -526,7 +526,7 @@ class LoveGraphApp {
       // 隐藏加载动画
       setTimeout(() => {
         Utils.hideLoader();
-        this.showMay20EasterEggIfNeeded();
+        this.renderMay20EasterEggIfNeeded();
       }, 500);
       
     } catch (error) {
@@ -535,39 +535,35 @@ class LoveGraphApp {
     }
   }
 
-  // 520 限定彩蛋：按固定东八区日期触发，不受用户本地时区影响
-  showMay20EasterEggIfNeeded(now = new Date()) {
+  // 520 彩蛋：按固定 UTC+8 日期触发，不受用户本地时区影响
+  renderMay20EasterEggIfNeeded(now = new Date()) {
     if (!this.isMay20InEastEight(now)) return;
 
-    const { dateKey } = this.getEastEightDateParts(now);
-    const storageKey = `loveGraphMay20EggShown:${dateKey}`;
-
-    try {
-      if (sessionStorage.getItem(storageKey)) return;
-      sessionStorage.setItem(storageKey, '1');
-    } catch (error) {
-      console.warn('520 彩蛋状态无法写入 sessionStorage:', error);
+    if (!document.getElementById('may20EasterEgg')) {
+      const banner = document.createElement('div');
+      banner.id = 'may20EasterEgg';
+      banner.className = 'may20-egg-bar';
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+      banner.innerHTML = `
+        <span class="may20-egg-title">w33d已经单身了</span>
+        <span id="may20SingleCounter" class="may20-egg-counter">正在计时...</span>
+      `;
+      document.body.insertBefore(banner, document.body.firstChild);
+      document.body.classList.add('has-may20-egg');
+      this.updateMay20EasterEggHeight();
+      window.addEventListener('resize', Utils.debounce(() => {
+        this.updateMay20EasterEggHeight();
+      }, 150));
     }
 
-    const content = `
-      <div class="may20-egg">
-        <div class="may20-egg-badge">520</div>
-        <p class="may20-egg-kicker">东八区 5 月 20 日限定</p>
-        <p class="may20-egg-title">w33d已经单身了</p>
-        <div id="may20SingleCounter" class="may20-egg-counter">正在计时...</div>
-        <p class="may20-egg-since">（自从2006/01/22开始的倒计时）</p>
-      </div>
-    `;
-
-    Utils.showModal('520 限定彩蛋', content, [
-      {
-        text: '知道了',
-        class: 'btn-primary',
-        onClick: () => this.stopMay20EasterEggTimer(),
-      },
-    ]);
-
     this.startMay20EasterEggTimer();
+  }
+
+  updateMay20EasterEggHeight() {
+    const banner = document.getElementById('may20EasterEgg');
+    if (!banner) return;
+    document.documentElement.style.setProperty('--may20-banner-height', `${banner.offsetHeight}px`);
   }
 
   getEastEightDateParts(date = new Date()) {
@@ -919,12 +915,10 @@ class LoveGraphApp {
     
     // 关闭模态框
     document.getElementById('closeModal')?.addEventListener('click', () => {
-      this.stopMay20EasterEggTimer();
       Utils.hideModal();
     });
     
     document.querySelector('.modal-backdrop')?.addEventListener('click', () => {
-      this.stopMay20EasterEggTimer();
       Utils.hideModal();
     });
     
@@ -1841,7 +1835,6 @@ class LoveGraphApp {
         this.toggleRanking(false);
         this.toggleComments(false);
         this.toggleSharePopup(false);
-        this.stopMay20EasterEggTimer();
         Utils.hideModal();
         break;
     }

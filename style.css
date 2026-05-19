@@ -79,6 +79,7 @@
   --sidebar-width: 320px;
   --header-height: 64px;
   --footer-height: 0px;
+  --may20-banner-height: 0px;
   
   /* 字体 */
   --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -232,6 +233,59 @@ img {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+}
+
+body.has-may20-egg .app-container {
+  height: calc(100vh - var(--may20-banner-height));
+  height: calc(100dvh - var(--may20-banner-height));
+}
+
+.may20-egg-bar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 150;
+}
+
+.may20-egg-bar::before {
+  content: "520";
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: rgb(219 39 119 / 0.1);
+  color: var(--color-secondary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.may20-egg-title {
+  font-weight: 800;
+}
+
+.may20-egg-counter {
+  color: var(--color-primary);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .may20-egg-bar {
+    min-height: 72px;
+    align-content: center;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    text-align: center;
+  }
 }
 
 /* ========================================
@@ -1361,68 +1415,8 @@ img {
   padding: var(--space-5);
 }
 
-.may20-egg {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  text-align: center;
-}
-
-.may20-egg-badge {
-  min-width: 72px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid rgb(219 39 119 / 0.24);
-  border-radius: var(--radius-full);
-  background: rgb(219 39 119 / 0.1);
-  color: var(--color-secondary);
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.may20-egg-kicker {
-  color: var(--color-text-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
 .may20-egg-title {
-  color: var(--color-text);
-  font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1.35;
-}
-
-.may20-egg-counter {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-hover);
-  color: var(--color-primary);
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.may20-egg-since {
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-}
-
-@media (max-width: 480px) {
-  .may20-egg-title {
-    font-size: 1.125rem;
-  }
-
-  .may20-egg-counter {
-    font-size: 1rem;
-    padding: var(--space-3);
-  }
 }
 
 .modal-footer {
