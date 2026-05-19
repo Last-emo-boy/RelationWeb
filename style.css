@@ -5,54 +5,64 @@
 /* CSS 变量定义 */
 :root {
   /* 颜色系统 */
-  --color-primary: #6366f1;
-  --color-primary-light: #818cf8;
-  --color-primary-dark: #4f46e5;
-  --color-secondary: #ec4899;
+  --color-primary: #2563eb;
+  --color-primary-light: #60a5fa;
+  --color-primary-dark: #1d4ed8;
+  --color-secondary: #db2777;
   --color-secondary-light: #f472b6;
+  --color-accent: #0f766e;
+  --color-accent-light: #2dd4bf;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger: #dc2626;
   
   /* 性别颜色 */
-  --color-male: #3b82f6;
+  --color-male: #2563eb;
   --color-male-light: #60a5fa;
-  --color-female: #ec4899;
-  --color-female-light: #f472b6;
+  --color-female: #db2777;
+  --color-female-light: #fb7185;
   
   /* 关系颜色 */
-  --color-current: #22c55e;
-  --color-ex: #ef4444;
-  --color-affection: #8b5cf6;
+  --color-current: #16a34a;
+  --color-ex: #dc2626;
+  --color-affection: #7c3aed;
   
   /* 中性色 */
-  --color-bg: #f8fafc;
-  --color-bg-secondary: #f1f5f9;
+  --color-bg: #f6f8fb;
+  --color-bg-secondary: #eef2f7;
   --color-surface: #ffffff;
   --color-surface-elevated: #ffffff;
-  --color-border: #e2e8f0;
-  --color-border-light: #f1f5f9;
+  --color-surface-hover: #f3f7fc;
+  --color-border: #dce4ef;
+  --color-border-light: #edf2f7;
+  --color-glass: rgb(255 255 255 / 0.84);
+  --color-overlay: rgb(15 23 42 / 0.48);
+  --graph-grid: rgb(37 99 235 / 0.09);
   
   /* 文字颜色 */
-  --color-text: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8;
+  --color-text: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #8b98aa;
   --color-text-inverse: #ffffff;
   
   /* 阴影 */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 8px 18px -12px rgb(15 23 42 / 0.35);
+  --shadow-lg: 0 18px 40px -26px rgb(15 23 42 / 0.45);
+  --shadow-xl: 0 26px 70px -38px rgb(15 23 42 / 0.55);
+  --focus-ring: 0 0 0 3px rgb(37 99 235 / 0.16);
   
   /* 圆角 */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
   --radius-full: 9999px;
   
   /* 过渡 */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
+  --transition-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 240ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow: 360ms cubic-bezier(0.2, 0, 0, 1);
   
   /* 间距 */
   --space-1: 0.25rem;
@@ -77,21 +87,31 @@
 
 /* 暗色主题 */
 [data-theme="dark"] {
-  --color-bg: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-surface: #1e293b;
-  --color-surface-elevated: #334155;
-  --color-border: #334155;
-  --color-border-light: #475569;
+  --color-primary: #60a5fa;
+  --color-primary-light: #93c5fd;
+  --color-primary-dark: #2563eb;
+  --color-secondary: #fb7185;
+  --color-accent: #2dd4bf;
+  --color-bg: #08111f;
+  --color-bg-secondary: #101827;
+  --color-surface: #121c2c;
+  --color-surface-elevated: #172337;
+  --color-surface-hover: #1d2b42;
+  --color-border: #26364f;
+  --color-border-light: #1e2c43;
+  --color-glass: rgb(18 28 44 / 0.82);
+  --color-overlay: rgb(2 6 23 / 0.58);
+  --graph-grid: rgb(96 165 250 / 0.12);
   
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text: #edf4ff;
+  --color-text-secondary: #b6c3d6;
+  --color-text-muted: #7e8da4;
   
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.26);
+  --shadow-md: 0 10px 28px -16px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 20px 48px -28px rgb(0 0 0 / 0.78);
+  --shadow-xl: 0 32px 80px -42px rgb(0 0 0 / 0.86);
+  --focus-ring: 0 0 0 3px rgb(96 165 250 / 0.2);
 }
 
 /* ========================================
@@ -114,7 +134,8 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background:
+    linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
   min-height: 100vh;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
@@ -136,11 +157,23 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input, select, textarea {
   font-family: inherit;
   font-size: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 img {
@@ -209,9 +242,10 @@ img {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background: var(--color-surface);
+  background: var(--color-glass);
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .header-content {
@@ -231,7 +265,13 @@ img {
 }
 
 .logo-icon {
-  font-size: 1.75rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgb(37 99 235 / 0.12), rgb(219 39 119 / 0.14));
   animation: heartbeat 2s ease-in-out infinite;
 }
 
@@ -242,8 +282,9 @@ img {
 
 .logo-text {
   font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  font-weight: 800;
+  letter-spacing: 0;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent), var(--color-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -292,7 +333,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--color-border);
   background: var(--color-surface);
   flex-shrink: 0;
@@ -317,7 +358,7 @@ img {
   position: fixed;
   inset: 0;
   top: var(--header-height);
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-overlay);
   z-index: 99;
   opacity: 0;
   transition: opacity var(--transition-normal);
@@ -342,7 +383,7 @@ img {
    面板
    ======================================== */
 .panel {
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--color-border-light);
 }
 
@@ -357,7 +398,7 @@ img {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-text);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .panel-title i {
@@ -371,7 +412,7 @@ img {
 .legend {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .legend-section h4 {
@@ -379,7 +420,7 @@ img {
   font-weight: 500;
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   margin-bottom: var(--space-2);
 }
 
@@ -478,7 +519,7 @@ img {
 }
 
 .search-result-item:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-hover);
 }
 
 .search-result-item .gender-indicator {
@@ -499,7 +540,7 @@ img {
    表单元素
    ======================================== */
 .form-group {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .form-group:last-child {
@@ -510,18 +551,19 @@ img {
   width: 100%;
   height: 40px;
   padding: 0 var(--space-3);
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   color: var(--color-text);
   font-size: 0.875rem;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
 
 .input:focus, .select:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  background: var(--color-surface);
+  box-shadow: var(--focus-ring);
 }
 
 .input::placeholder {
@@ -545,12 +587,17 @@ img {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 40px;
+  min-height: 40px;
   padding: 0 var(--space-4);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
@@ -574,32 +621,38 @@ img {
 }
 
 .btn-primary {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: var(--color-text-inverse);
+  box-shadow: 0 10px 26px -18px var(--color-primary);
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px -22px var(--color-primary);
 }
 
 .btn-secondary {
   background: var(--color-bg-secondary);
   color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .btn-secondary:hover {
-  background: var(--color-border);
+  background: var(--color-surface-hover);
+  transform: translateY(-1px);
 }
 
 .btn-outline {
-  background: transparent;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-text);
 }
 
 .btn-outline:hover {
-  background: var(--color-bg-secondary);
-  border-color: var(--color-text-muted);
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary-light);
+  color: var(--color-primary);
+  transform: translateY(-1px);
 }
 
 /* ========================================
@@ -617,7 +670,8 @@ img {
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-3);
-  background: var(--color-bg);
+  min-height: 72px;
+  background: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   color: var(--color-text-secondary);
@@ -632,12 +686,14 @@ img {
 .layout-btn:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
+  background: var(--color-surface-hover);
 }
 
 .layout-btn.active {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   border-color: var(--color-primary);
   color: var(--color-text-inverse);
+  box-shadow: 0 14px 28px -22px var(--color-primary);
 }
 
 /* ========================================
@@ -658,10 +714,22 @@ img {
 .graph-container {
   flex: 1;
   position: relative;
-  background: var(--color-bg);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 26%),
+    radial-gradient(circle at 1px 1px, var(--graph-grid) 1px, transparent 0),
+    var(--color-bg);
+  background-size: auto, 24px 24px, auto;
   overflow: hidden;
   /* 独立的触摸滚动行为 */
   overscroll-behavior: contain;
+}
+
+[data-theme="dark"] .graph-container {
+  background:
+    linear-gradient(180deg, rgb(96 165 250 / 0.06), transparent 28%),
+    radial-gradient(circle at 1px 1px, var(--graph-grid) 1px, transparent 0),
+    var(--color-bg);
+  background-size: auto, 24px 24px, auto;
 }
 
 /* ========================================
@@ -676,9 +744,11 @@ img {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .toolbar-divider {
@@ -708,9 +778,11 @@ img {
   right: var(--space-4);
   z-index: 10;
   width: 280px;
-  background: var(--color-surface);
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(18px) saturate(1.1);
   overflow: hidden;
   transition: transform var(--transition-normal), opacity var(--transition-normal);
 }
@@ -775,7 +847,8 @@ img {
 
 .node-stat {
   padding: var(--space-3);
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
   text-align: center;
 }
@@ -804,9 +877,11 @@ img {
   display: flex;
   gap: var(--space-6);
   padding: var(--space-3) var(--space-6);
-  background: var(--color-surface);
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .stat-item {
@@ -904,7 +979,7 @@ img {
 .share-panel-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-overlay);
   z-index: 299;
   opacity: 0;
   pointer-events: none;
@@ -985,10 +1060,11 @@ img {
   position: absolute;
   top: calc(100% + var(--space-2));
   right: 0;
-  background: var(--color-surface);
+  background: var(--color-glass);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
   border: 1px solid var(--color-border);
+  backdrop-filter: blur(18px) saturate(1.2);
   min-width: 180px;
   z-index: 300;
   opacity: 0;
@@ -1017,7 +1093,7 @@ img {
   font-weight: 600;
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
@@ -1069,6 +1145,42 @@ img {
   color: var(--color-primary);
 }
 
+.share-sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.share-sheet .share-option {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  justify-content: flex-start;
+}
+
+.share-sheet .share-option:last-child {
+  grid-column: 1 / -1;
+}
+
+.share-sheet [data-share-platform="weibo"] i {
+  color: #e6162d;
+}
+
+.share-sheet [data-share-platform="twitter"] i {
+  color: #1da1f2;
+}
+
+.share-sheet [data-share-platform="wechat"] i {
+  color: #07c160;
+}
+
+.share-sheet [data-share-platform="qq"] i {
+  color: #12b7f5;
+}
+
+.share-sheet [data-share-platform="copy"] i {
+  color: var(--color-primary);
+}
+
 /* ========================================
    评论模态框（全屏覆盖）
    ======================================== */
@@ -1102,7 +1214,7 @@ img {
 .comments-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-overlay);
   backdrop-filter: blur(4px);
 }
 
@@ -1112,6 +1224,7 @@ img {
   max-width: 640px;
   max-height: 80vh;
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);
   transform: scale(0.95) translateY(20px);
@@ -1165,6 +1278,7 @@ img {
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
   background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
   transform: translateY(calc(100% + var(--space-6)));
@@ -1210,7 +1324,7 @@ img {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-overlay);
   backdrop-filter: blur(4px);
 }
 
@@ -1219,6 +1333,7 @@ img {
   width: 90%;
   max-width: 480px;
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);
   transform: scale(0.95);
@@ -1246,6 +1361,70 @@ img {
   padding: var(--space-5);
 }
 
+.may20-egg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.may20-egg-badge {
+  min-width: 72px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid rgb(219 39 119 / 0.24);
+  border-radius: var(--radius-full);
+  background: rgb(219 39 119 / 0.1);
+  color: var(--color-secondary);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.may20-egg-kicker {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.may20-egg-title {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.may20-egg-counter {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-hover);
+  color: var(--color-primary);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.may20-egg-since {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 480px) {
+  .may20-egg-title {
+    font-size: 1.125rem;
+  }
+
+  .may20-egg-counter {
+    font-size: 1rem;
+    padding: var(--space-3);
+  }
+}
+
 .modal-footer {
   display: flex;
   justify-content: flex-end;
@@ -1266,7 +1445,7 @@ img {
 }
 
 .close-btn:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-hover);
   color: var(--color-text);
 }
 
@@ -1318,11 +1497,12 @@ img {
   left: 0;
   right: 0;
   height: 60px;
-  background: var(--color-surface);
+  background: var(--color-glass);
   border-top: 1px solid var(--color-border);
   z-index: 200;
   padding: 0;
   padding-bottom: env(safe-area-inset-bottom);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .mobile-nav-item {
@@ -1359,7 +1539,7 @@ img {
   width: 56px;
   height: 56px;
   margin-top: -20px;
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   color: white !important;
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-lg);
@@ -1396,7 +1576,7 @@ img {
 .mobile-more-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-overlay);
   backdrop-filter: blur(2px);
 }
 
@@ -1404,6 +1584,7 @@ img {
   position: relative;
   width: 100%;
   background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   padding-bottom: env(safe-area-inset-bottom);
   transform: translateY(100%);
@@ -1441,6 +1622,8 @@ img {
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-4);
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-lg);
   color: var(--color-text);
   transition: background var(--transition-fast);
@@ -1715,6 +1898,31 @@ img {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .input,
+  .select,
+  .layout-btn,
+  .toolbar,
+  .stats-panel,
+  .node-info-card,
+  .dashboard-panel,
+  .ranking-panel {
+    border: 1px solid CanvasText;
+  }
+}
+
 /* ========================================
    滚动条美化
    ======================================== */
@@ -1836,9 +2044,11 @@ img {
   z-index: 10;
   width: 320px;
   max-height: calc(100vh - 200px);
-  background: var(--color-surface);
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(18px) saturate(1.1);
   overflow: hidden;
   transition: transform var(--transition-normal), opacity var(--transition-normal);
   display: flex;
@@ -1908,7 +2118,7 @@ img {
   font-weight: 600;
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   margin-bottom: var(--space-2);
   display: flex;
   align-items: center;
@@ -1916,7 +2126,7 @@ img {
 }
 
 .relation-group-title .count {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-hover);
   padding: 2px 6px;
   border-radius: var(--radius-full);
   font-size: 0.65rem;
@@ -1934,7 +2144,7 @@ img {
 }
 
 .relation-item:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-hover);
 }
 
 .relation-item .dot {
@@ -1951,7 +2161,7 @@ img {
   gap: var(--space-2);
   padding: var(--space-3);
   border-top: 1px solid var(--color-border);
-  background: var(--color-bg-secondary);
+  background: var(--color-surface-elevated);
 }
 
 .node-info-actions .btn {
@@ -1970,6 +2180,7 @@ img {
   width: 480px;
   max-width: calc(100% - 20px);
   background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
   box-shadow: var(--shadow-xl);
   z-index: 200;
   display: flex;
@@ -2030,7 +2241,7 @@ img {
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
 }
@@ -2072,7 +2283,7 @@ img {
 }
 
 .chart-card {
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
   border: 1px solid var(--color-border);
@@ -2112,7 +2323,7 @@ img {
   transform: translate(-50%, -50%);
   width: 60px;
   height: 60px;
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
   border-radius: 50%;
 }
 
@@ -2275,6 +2486,7 @@ img {
   width: 340px;
   max-width: calc(100% - 20px);
   background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
   box-shadow: var(--shadow-xl);
   z-index: 201;
   display: flex;
@@ -2332,7 +2544,7 @@ img {
 
 .ranking-tab:hover {
   color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-surface-hover);
 }
 
 .ranking-tab.active {
@@ -2352,7 +2564,7 @@ img {
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-2);
   cursor: pointer;
@@ -2362,6 +2574,7 @@ img {
 
 .ranking-item:hover {
   border-color: var(--color-primary);
+  background: var(--color-surface-hover);
   transform: translateX(4px);
 }
 

@@ -1,7 +1,7 @@
 // Service Worker for Love Graph PWA
-const CACHE_NAME = 'love-graph-v3.1.0';
-const STATIC_CACHE = 'love-graph-static-v3.1.0';
-const DYNAMIC_CACHE = 'love-graph-dynamic-v3.1.0';
+const CACHE_NAME = 'love-graph-v3.2.1';
+const STATIC_CACHE = 'love-graph-static-v3.2.1';
+const DYNAMIC_CACHE = 'love-graph-dynamic-v3.2.1';
 
 // 需要预缓存的静态资源
 const STATIC_ASSETS = [
@@ -18,13 +18,13 @@ const STATIC_ASSETS = [
 
 // 外部 CDN 资源（尝试缓存但不阻塞安装）
 const CDN_ASSETS = [
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+  'https://unpkg.com/cytoscape@3.33.2/dist/cytoscape.min.js',
   'https://unpkg.com/layout-base@2.0.1/layout-base.js',
   'https://unpkg.com/cose-base@2.2.0/cose-base.js',
   'https://unpkg.com/cytoscape-cose-bilkent@4.1.0/cytoscape-cose-bilkent.js',
-  'https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js'
+  'https://cdn.jsdelivr.net/npm/fuse.js@7.1.0/dist/fuse.min.js'
 ];
 
 // 安装事件 - 预缓存静态资源

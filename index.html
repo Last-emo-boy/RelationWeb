@@ -6,8 +6,9 @@
   <meta name="description" content="Love Graph - 探索人际关系网络的可视化工具，发现连接、寻找路径、搜索节点" />
   <meta name="keywords" content="关系图谱, 社交网络, 可视化, 人际关系" />
   <meta name="author" content="Love Graph Team" />
-  <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)" />
   
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes" />
@@ -15,7 +16,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Love Graph" />
   <meta name="application-name" content="Love Graph" />
-  <meta name="msapplication-TileColor" content="#6366f1" />
+  <meta name="msapplication-TileColor" content="#2563eb" />
   <meta name="msapplication-config" content="browserconfig.xml" />
   
   <title>Love Graph - 探索关系连接</title>
@@ -33,27 +34,30 @@
   <!-- 预加载关键资源 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   
   <!-- 字体 -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- 图标库 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <!-- 样式文件 -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="animation_styles.css">
   
   <!-- Cytoscape 核心库 -->
-  <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+  <script defer src="https://unpkg.com/cytoscape@3.33.2/dist/cytoscape.min.js"></script>
   
   <!-- Cytoscape 布局插件 -->
-  <script src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>
-  <script src="https://unpkg.com/cose-base@2.2.0/cose-base.js"></script>
-  <script src="https://unpkg.com/cytoscape-cose-bilkent@4.1.0/cytoscape-cose-bilkent.js"></script>
+  <script defer src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>
+  <script defer src="https://unpkg.com/cose-base@2.2.0/cose-base.js"></script>
+  <script defer src="https://unpkg.com/cytoscape-cose-bilkent@4.1.0/cytoscape-cose-bilkent.js"></script>
   
   <!-- Fuse.js 模糊搜索 -->
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.1.0/dist/fuse.min.js"></script>
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-J6V8G528D2"></script>
@@ -614,9 +618,9 @@
   </div>
 
   <!-- 脚本 -->
-  <script src="data.js"></script>
-  <script src="main.js"></script>
-  <script src="share.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="share.js"></script>
   
   <!-- PWA Service Worker 注册 -->
   <script>

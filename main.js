@@ -9,7 +9,8 @@
 const AppState = {
   cy: null,
   fuse: null,
-  theme: localStorage.getItem('theme') || 'light',
+  theme: localStorage.getItem('theme') ||
+    (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
   sidebarOpen: window.innerWidth > 1024,
   selectedNode: null,
   highlightedPath: [],
@@ -183,6 +184,7 @@ const Utils = {
   showToast(message, duration = 3000) {
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toastMessage');
+    if (!toast || !toastMessage) return;
     
     toastMessage.textContent = message;
     toast.classList.add('show');
@@ -191,6 +193,11 @@ const Utils = {
       toast.classList.remove('show');
     }, duration);
   },
+
+  // 兼容分享模块的通知入口
+  showNotification(message, type = 'info') {
+    this.showToast(message, type === 'error' ? 4200 : 3000);
+  },
   
   // 显示模态框
   showModal(title, content, buttons = []) {
@@ -198,6 +205,7 @@ const Utils = {
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
     const modalFooter = document.getElementById('modalFooter');
+    if (!modal || !modalTitle || !modalBody || !modalFooter) return;
     
     modalTitle.textContent = title;
     modalBody.innerHTML = content;
@@ -206,6 +214,7 @@ const Utils = {
     modalFooter.innerHTML = '';
     buttons.forEach(btn => {
       const button = document.createElement('button');
+      button.type = 'button';
       button.className = `btn ${btn.class || 'btn-secondary'}`;
       button.textContent = btn.text;
       button.onclick = () => {
@@ -221,6 +230,7 @@ const Utils = {
   // 隐藏模态框
   hideModal() {
     const modal = document.getElementById('modal');
+    if (!modal) return;
     modal.classList.remove('show');
   },
   
@@ -241,6 +251,15 @@ const Utils = {
       clearTimeout(timeout);
       timeout = setTimeout(later, wait);
     };
+  },
+
+  escapeHtml(value) {
+    return String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
   },
   
   // 获取关系类型的中文名称
@@ -265,34 +284,56 @@ const Utils = {
 };
 
 // 全局通知函数（兼容旧代码）
-window.showNotification = Utils.showToast.bind(Utils);
+window.showNotification = Utils.showNotification.bind(Utils);
 
 // ==========================================
 // Cytoscape 配置
 // ==========================================
 const CytoscapeConfig = {
+  getThemeColors() {
+    const styles = getComputedStyle(document.documentElement);
+    const css = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+
+    return {
+      male: css('--color-male', '#2563eb'),
+      maleLight: css('--color-male-light', '#60a5fa'),
+      female: css('--color-female', '#db2777'),
+      femaleLight: css('--color-female-light', '#fb7185'),
+      current: css('--color-current', '#16a34a'),
+      ex: css('--color-ex', '#dc2626'),
+      affection: css('--color-affection', '#7c3aed'),
+      muted: css('--color-text-muted', '#8b98aa'),
+      textInverse: css('--color-text-inverse', '#ffffff'),
+      highlight: css('--color-warning', '#f59e0b'),
+      surface: css('--color-surface', '#ffffff'),
+    };
+  },
+
   // 获取样式配置
   getStyles() {
+    const colors = this.getThemeColors();
+
     return [
       // 节点基础样式
       {
         selector: 'node',
         style: {
-          'background-color': ele => ele.data('gender') === '男' ? '#3b82f6' : '#ec4899',
-          'background-opacity': 0.9,
+          'background-color': ele => ele.data('gender') === '男' ? colors.male : colors.female,
+          'background-opacity': 0.95,
           'label': 'data(id)',
           'text-valign': 'center',
           'text-halign': 'center',
-          'color': '#ffffff',
+          'color': colors.textInverse,
           'text-outline-width': 2,
-          'text-outline-color': ele => ele.data('gender') === '男' ? '#1e40af' : '#9d174d',
-          'font-size': '11px',
-          'font-weight': 500,
-          'width': 50,
-          'height': 50,
+          'text-outline-color': ele => ele.data('gender') === '男' ? colors.male : colors.female,
+          'text-outline-opacity': 0.74,
+          'font-size': ele => ele.degree() > 6 ? '12px' : '10px',
+          'font-weight': 600,
+          'width': ele => Math.min(66, Math.max(42, 42 + ele.degree() * 2.4)),
+          'height': ele => Math.min(66, Math.max(42, 42 + ele.degree() * 2.4)),
           'border-width': 3,
-          'border-color': ele => ele.data('gender') === '男' ? '#60a5fa' : '#f472b6',
-          'transition-property': 'background-color, border-color, width, height',
+          'border-color': ele => ele.data('gender') === '男' ? colors.maleLight : colors.femaleLight,
+          'transition-property': 'background-color, border-color, width, height, opacity',
           'transition-duration': '0.2s',
         },
       },
@@ -317,11 +358,11 @@ const CytoscapeConfig = {
         selector: 'edge',
         style: {
           'width': 2,
-          'line-color': '#94a3b8',
-          'target-arrow-color': '#94a3b8',
+          'line-color': colors.muted,
+          'target-arrow-color': colors.muted,
           'target-arrow-shape': 'triangle',
           'curve-style': 'bezier',
-          'opacity': 0.7,
+          'opacity': 0.58,
           'transition-property': 'width, line-color, opacity',
           'transition-duration': '0.2s',
         },
@@ -330,8 +371,8 @@ const CytoscapeConfig = {
       {
         selector: 'edge[relationship = "CURRENT_PARTNER"]',
         style: {
-          'line-color': '#22c55e',
-          'target-arrow-color': '#22c55e',
+          'line-color': colors.current,
+          'target-arrow-color': colors.current,
           'width': 3,
         },
       },
@@ -340,8 +381,8 @@ const CytoscapeConfig = {
         selector: 'edge[relationship = "EX_PARTNER"]',
         style: {
           'line-style': 'dashed',
-          'line-color': '#ef4444',
-          'target-arrow-color': '#ef4444',
+          'line-color': colors.ex,
+          'target-arrow-color': colors.ex,
         },
       },
       // 单向好感
@@ -349,19 +390,29 @@ const CytoscapeConfig = {
         selector: 'edge[relationship = "AFFECTION"]',
         style: {
           'line-style': 'dotted',
-          'line-color': '#8b5cf6',
-          'target-arrow-color': '#8b5cf6',
+          'line-color': colors.affection,
+          'target-arrow-color': colors.affection,
         },
       },
       // 高亮样式
       {
-        selector: '.highlighted',
+        selector: 'node.highlighted',
         style: {
-          'background-color': '#fbbf24',
-          'line-color': '#fbbf24',
-          'target-arrow-color': '#fbbf24',
-          'border-color': '#f59e0b',
+          'background-color': colors.highlight,
+          'border-color': colors.surface,
+          'border-width': 4,
+          'width': ele => Math.min(72, Math.max(50, 50 + ele.degree() * 2.4)),
+          'height': ele => Math.min(72, Math.max(50, 50 + ele.degree() * 2.4)),
+          'z-index': 999,
+        },
+      },
+      {
+        selector: 'edge.highlighted',
+        style: {
+          'line-color': colors.highlight,
+          'target-arrow-color': colors.highlight,
           'width': 4,
+          'opacity': 1,
           'z-index': 999,
         },
       },
@@ -378,14 +429,14 @@ const CytoscapeConfig = {
       {
         selector: '.faded',
         style: {
-          'opacity': 0.2,
+          'opacity': 0.16,
         },
       },
       // 选中样式
       {
         selector: 'node:selected',
         style: {
-          'border-color': '#fbbf24',
+          'border-color': colors.highlight,
           'border-width': 4,
         },
       },
@@ -456,27 +507,175 @@ const CytoscapeConfig = {
 // ==========================================
 class LoveGraphApp {
   constructor() {
+    this.layoutMode = null;
+    this.may20EasterEggTimer = null;
     this.init();
   }
   
   // 初始化应用
   async init() {
     try {
+      this.setupAccessibility();
       this.initCytoscape();
       this.initSearch();
       this.bindEvents();
       this.applyTheme();
+      this.applyResponsiveLayout({ force: true });
       this.updateStats();
       
       // 隐藏加载动画
       setTimeout(() => {
         Utils.hideLoader();
+        this.showMay20EasterEggIfNeeded();
       }, 500);
       
     } catch (error) {
       console.error('初始化失败:', error);
       Utils.showToast('应用加载失败，请刷新页面重试');
     }
+  }
+
+  // 520 限定彩蛋：按固定东八区日期触发，不受用户本地时区影响
+  showMay20EasterEggIfNeeded(now = new Date()) {
+    if (!this.isMay20InEastEight(now)) return;
+
+    const { dateKey } = this.getEastEightDateParts(now);
+    const storageKey = `loveGraphMay20EggShown:${dateKey}`;
+
+    try {
+      if (sessionStorage.getItem(storageKey)) return;
+      sessionStorage.setItem(storageKey, '1');
+    } catch (error) {
+      console.warn('520 彩蛋状态无法写入 sessionStorage:', error);
+    }
+
+    const content = `
+      <div class="may20-egg">
+        <div class="may20-egg-badge">520</div>
+        <p class="may20-egg-kicker">东八区 5 月 20 日限定</p>
+        <p class="may20-egg-title">w33d已经单身了</p>
+        <div id="may20SingleCounter" class="may20-egg-counter">正在计时...</div>
+        <p class="may20-egg-since">（自从2006/01/22开始的倒计时）</p>
+      </div>
+    `;
+
+    Utils.showModal('520 限定彩蛋', content, [
+      {
+        text: '知道了',
+        class: 'btn-primary',
+        onClick: () => this.stopMay20EasterEggTimer(),
+      },
+    ]);
+
+    this.startMay20EasterEggTimer();
+  }
+
+  getEastEightDateParts(date = new Date()) {
+    const eastEightDate = new Date(date.getTime() + 8 * 60 * 60 * 1000);
+    const year = eastEightDate.getUTCFullYear();
+    const month = eastEightDate.getUTCMonth() + 1;
+    const day = eastEightDate.getUTCDate();
+    const dateKey = [
+      year,
+      String(month).padStart(2, '0'),
+      String(day).padStart(2, '0'),
+    ].join('-');
+
+    return { year, month, day, dateKey };
+  }
+
+  isMay20InEastEight(date = new Date()) {
+    const { month, day } = this.getEastEightDateParts(date);
+    return month === 5 && day === 20;
+  }
+
+  startMay20EasterEggTimer() {
+    this.stopMay20EasterEggTimer();
+
+    const updateCounter = () => {
+      const counter = document.getElementById('may20SingleCounter');
+      if (!counter) {
+        this.stopMay20EasterEggTimer();
+        return;
+      }
+
+      counter.textContent = this.formatMay20SingleDuration();
+    };
+
+    updateCounter();
+    this.may20EasterEggTimer = window.setInterval(updateCounter, 1000);
+  }
+
+  stopMay20EasterEggTimer() {
+    if (!this.may20EasterEggTimer) return;
+    window.clearInterval(this.may20EasterEggTimer);
+    this.may20EasterEggTimer = null;
+  }
+
+  formatMay20SingleDuration(now = new Date()) {
+    const startAt = Date.UTC(2006, 0, 21, 16, 0, 0); // 2006/01/22 00:00:00 UTC+8
+    let seconds = Math.max(0, Math.floor((now.getTime() - startAt) / 1000));
+    const days = Math.floor(seconds / 86400);
+    seconds %= 86400;
+    const hours = Math.floor(seconds / 3600);
+    seconds %= 3600;
+    const minutes = Math.floor(seconds / 60);
+    seconds %= 60;
+    const pad = value => String(value).padStart(2, '0');
+
+    return `${days.toLocaleString('zh-CN')} 天 ${pad(hours)} 小时 ${pad(minutes)} 分 ${pad(seconds)} 秒`;
+  }
+
+  // 补齐静态页面的交互语义
+  setupAccessibility() {
+    document.querySelectorAll('button:not([type])').forEach(button => {
+      button.type = 'button';
+    });
+
+    document.querySelectorAll('button[title]:not([aria-label])').forEach(button => {
+      button.setAttribute('aria-label', button.getAttribute('title'));
+    });
+
+    const controlLabels = {
+      closeSidebar: '关闭控制面板',
+      closeNodeInfo: '关闭节点信息',
+      closeModal: '关闭弹窗',
+      closeDashboard: '关闭数据仪表盘',
+      closeRanking: '关闭排行榜',
+      closeComments: '关闭评论区',
+      pwaUpdateDismiss: '关闭更新提示',
+      closeMobileMore: '关闭更多功能',
+      mobileFitView: '适应视图',
+      mobileMore: '打开更多功能',
+    };
+
+    Object.entries(controlLabels).forEach(([id, label]) => {
+      document.getElementById(id)?.setAttribute('aria-label', label);
+    });
+
+    document.querySelector('a[href="Changelog.html"]')?.setAttribute('aria-label', '查看更新日志');
+
+    const dialogMap = [
+      ['modal', 'modalTitle'],
+      ['dashboardPanel', null],
+      ['rankingPanel', null],
+      ['commentsModal', null],
+      ['mobileMoreMenu', null],
+    ];
+
+    dialogMap.forEach(([id, labelledBy]) => {
+      const dialog = document.getElementById(id);
+      if (!dialog) return;
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      if (labelledBy) dialog.setAttribute('aria-labelledby', labelledBy);
+    });
+
+    document.getElementById('toggleSidebar')?.setAttribute('aria-controls', 'sidebar');
+    document.getElementById('mobileToggleSidebar')?.setAttribute('aria-controls', 'sidebar');
+    document.getElementById('showDashboard')?.setAttribute('aria-controls', 'dashboardPanel');
+    document.getElementById('showRanking')?.setAttribute('aria-controls', 'rankingPanel');
+    document.getElementById('showShare')?.setAttribute('aria-controls', 'sharePopup');
   }
   
   // 初始化 Cytoscape
@@ -585,14 +784,10 @@ class LoveGraphApp {
       this.toggleSidebar(false);
     });
     
-    // 窗口大小变化时处理
-    window.addEventListener('resize', () => {
-      // 如果从移动端切换到桌面端，恢复滚动
-      if (window.innerWidth > 768) {
-        document.body.style.overflow = '';
-        document.getElementById('sidebarOverlay')?.classList.add('hidden');
-      }
-    });
+    // 窗口大小变化时同步侧栏和遮罩状态
+    window.addEventListener('resize', Utils.debounce(() => {
+      this.applyResponsiveLayout();
+    }, 150));
     
     // 缩放控制
     document.getElementById('zoomIn')?.addEventListener('click', () => {
@@ -724,10 +919,12 @@ class LoveGraphApp {
     
     // 关闭模态框
     document.getElementById('closeModal')?.addEventListener('click', () => {
+      this.stopMay20EasterEggTimer();
       Utils.hideModal();
     });
     
     document.querySelector('.modal-backdrop')?.addEventListener('click', () => {
+      this.stopMay20EasterEggTimer();
       Utils.hideModal();
     });
     
@@ -741,9 +938,6 @@ class LoveGraphApp {
     
     // 响应式处理
     window.addEventListener('resize', Utils.debounce(() => {
-      if (window.innerWidth > 1024 && !AppState.sidebarOpen) {
-        this.toggleSidebar(true);
-      }
       // 关闭移动端菜单当切换到桌面
       if (window.innerWidth > 768) {
         this.toggleMobileMore(false);
@@ -803,7 +997,7 @@ class LoveGraphApp {
         this.toggleComments(true);
         break;
       case 'share':
-        this.toggleSharePopup(true);
+        this.showShareSheet();
         break;
       case 'zoomIn':
         AppState.cy?.zoom(AppState.cy.zoom() * 1.3);
@@ -829,11 +1023,14 @@ class LoveGraphApp {
     
     if (shouldShow) {
       menu.classList.remove('hidden');
+      menu.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     } else {
       menu.classList.add('hidden');
+      menu.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
+    document.getElementById('mobileMore')?.setAttribute('aria-expanded', String(shouldShow));
   }
   
   // 更新移动端导航激活状态
@@ -861,24 +1058,37 @@ class LoveGraphApp {
   // 切换主题
   toggleTheme() {
     AppState.theme = AppState.theme === 'light' ? 'dark' : 'light';
-    this.applyTheme();
+    this.applyTheme({ animate: true });
   }
   
   // 应用主题
-  applyTheme() {
-    document.documentElement.setAttribute('data-theme', AppState.theme);
-    localStorage.setItem('theme', AppState.theme);
-    
-    // 更新头部主题按钮图标
-    const themeIcon = document.querySelector('#themeToggle i');
-    if (themeIcon) {
-      themeIcon.className = AppState.theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-    }
-    
-    // 更新移动端更多菜单中的主题图标
-    const mobileThemeIcon = document.querySelector('.mobile-more-item[data-action="theme"] i');
-    if (mobileThemeIcon) {
-      mobileThemeIcon.className = AppState.theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+  applyTheme({ animate = false } = {}) {
+    const updateTheme = () => {
+      document.documentElement.setAttribute('data-theme', AppState.theme);
+      localStorage.setItem('theme', AppState.theme);
+      
+      const themeLabel = AppState.theme === 'light' ? '切换到暗色主题' : '切换到亮色主题';
+      const themeIcon = document.querySelector('#themeToggle i');
+      if (themeIcon) {
+        themeIcon.className = AppState.theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+      }
+      document.getElementById('themeToggle')?.setAttribute('aria-label', themeLabel);
+      
+      const mobileThemeIcon = document.querySelector('.mobile-more-item[data-action="theme"] i');
+      if (mobileThemeIcon) {
+        mobileThemeIcon.className = AppState.theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+      }
+
+      if (AppState.cy) {
+        AppState.cy.style(CytoscapeConfig.getStyles()).update();
+      }
+    };
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (animate && document.startViewTransition && !prefersReducedMotion) {
+      document.startViewTransition(updateTheme);
+    } else {
+      updateTheme();
     }
   }
   
@@ -886,23 +1096,48 @@ class LoveGraphApp {
   toggleSidebar(forceState) {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
+    if (!sidebar) return;
+
     AppState.sidebarOpen = forceState !== undefined ? forceState : !AppState.sidebarOpen;
-    
-    if (AppState.sidebarOpen) {
-      sidebar.classList.remove('collapsed');
-      overlay?.classList.remove('hidden');
-      // 移动端禁止背景滚动
-      if (window.innerWidth <= 768) {
-        document.body.style.overflow = 'hidden';
-      }
-    } else {
-      sidebar.classList.add('collapsed');
-      overlay?.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
+    sidebar.classList.toggle('collapsed', !AppState.sidebarOpen);
+
+    const shouldShowOverlay = AppState.sidebarOpen && window.innerWidth <= 1024;
+    overlay?.classList.toggle('hidden', !shouldShowOverlay);
+    document.body.style.overflow = AppState.sidebarOpen && window.innerWidth <= 768 ? 'hidden' : '';
+    this.updateSidebarControls();
     
     // 更新移动端导航状态
     this.updateMobileNavActive('sidebar');
+  }
+
+  // 根据断点同步初始和 resize 后的布局状态
+  applyResponsiveLayout({ force = false } = {}) {
+    const layoutMode = window.innerWidth > 1024 ? 'desktop' : 'compact';
+    if (force || this.layoutMode !== layoutMode) {
+      AppState.sidebarOpen = layoutMode === 'desktop';
+    }
+    this.layoutMode = layoutMode;
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    sidebar?.classList.toggle('collapsed', !AppState.sidebarOpen);
+
+    const shouldShowOverlay = AppState.sidebarOpen && window.innerWidth <= 1024;
+    overlay?.classList.toggle('hidden', !shouldShowOverlay);
+
+    if (window.innerWidth > 768 || !AppState.sidebarOpen) {
+      document.body.style.overflow = '';
+    }
+    this.updateSidebarControls();
+  }
+
+  updateSidebarControls() {
+    const expanded = String(AppState.sidebarOpen);
+    const sidebar = document.getElementById('sidebar');
+    sidebar?.setAttribute('aria-hidden', String(!AppState.sidebarOpen));
+    sidebar?.toggleAttribute('inert', !AppState.sidebarOpen);
+    document.getElementById('toggleSidebar')?.setAttribute('aria-expanded', expanded);
+    document.getElementById('mobileToggleSidebar')?.setAttribute('aria-expanded', expanded);
   }
   
   // 处理搜索
@@ -919,9 +1154,9 @@ class LoveGraphApp {
     
     // 显示搜索结果
     resultsContainer.innerHTML = results.slice(0, 10).map(r => `
-      <div class="search-result-item" data-id="${r.item.id}">
+      <div class="search-result-item" data-id="${Utils.escapeHtml(r.item.id)}">
         <span class="gender-indicator ${r.item.gender === '男' ? 'male' : 'female'}"></span>
-        <span>${r.item.id}</span>
+        <span>${Utils.escapeHtml(r.item.id)}</span>
       </div>
     `).join('');
     
@@ -1034,7 +1269,8 @@ class LoveGraphApp {
     // 清除搜索
     const searchInput = document.getElementById('searchInput');
     if (searchInput) searchInput.value = '';
-    document.getElementById('searchResults').innerHTML = '';
+    const searchResults = document.getElementById('searchResults');
+    if (searchResults) searchResults.innerHTML = '';
     
     Utils.showToast('视图已重置');
   }
@@ -1050,9 +1286,12 @@ class LoveGraphApp {
   showNodeInfo(node) {
     const nodeInfo = document.getElementById('nodeInfo');
     const content = document.getElementById('nodeInfoContent');
+    if (!nodeInfo || !content) return;
     
     const id = node.data('id');
     const gender = node.data('gender');
+    const safeId = Utils.escapeHtml(id);
+    const safeGender = Utils.escapeHtml(gender);
     const connectedEdges = node.connectedEdges();
     
     // 计算关系统计
@@ -1072,8 +1311,8 @@ class LoveGraphApp {
           ${gender === '男' ? '👨' : '👩'}
         </div>
         <div>
-          <div class="node-info-name">${id}</div>
-          <div class="node-info-gender">${gender}</div>
+          <div class="node-info-name">${safeId}</div>
+          <div class="node-info-gender">${safeGender}</div>
         </div>
       </div>
       <div class="node-info-stats">
@@ -1114,6 +1353,7 @@ class LoveGraphApp {
   // 隐藏节点信息
   hideNodeInfo() {
     const nodeInfo = document.getElementById('nodeInfo');
+    if (!nodeInfo) return;
     nodeInfo.classList.add('hidden');
     AppState.selectedNode = null;
   }
@@ -1190,11 +1430,14 @@ class LoveGraphApp {
     if (shouldShow) {
       this.updateDashboardContent();
       dashboard.classList.remove('hidden');
+      dashboard.setAttribute('aria-hidden', 'false');
       // 添加内容动画
       this.animateDashboardContent();
     } else {
       dashboard.classList.add('hidden');
+      dashboard.setAttribute('aria-hidden', 'true');
     }
+    document.getElementById('showDashboard')?.setAttribute('aria-expanded', String(shouldShow));
     
     // 更新面板布局
     this.updatePanelLayout();
@@ -1344,11 +1587,14 @@ class LoveGraphApp {
     if (shouldShow) {
       this.updateRankingContent('connections');
       ranking.classList.remove('hidden');
+      ranking.setAttribute('aria-hidden', 'false');
       // 添加内容动画
       this.animateRankingContent();
     } else {
       ranking.classList.add('hidden');
+      ranking.setAttribute('aria-hidden', 'true');
     }
+    document.getElementById('showRanking')?.setAttribute('aria-expanded', String(shouldShow));
     
     // 更新面板布局
     this.updatePanelLayout();
@@ -1365,6 +1611,7 @@ class LoveGraphApp {
     
     if (shouldShow) {
       modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       // 入场动画
       requestAnimationFrame(() => {
@@ -1372,6 +1619,7 @@ class LoveGraphApp {
       });
     } else {
       modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       // 等待动画结束后隐藏
       setTimeout(() => {
@@ -1389,16 +1637,19 @@ class LoveGraphApp {
     
     if (shouldShow) {
       popup.classList.remove('hidden');
+      popup.setAttribute('aria-hidden', 'false');
       // 入场动画
       requestAnimationFrame(() => {
         popup.classList.add('active');
       });
     } else {
       popup.classList.remove('active');
+      popup.setAttribute('aria-hidden', 'true');
       setTimeout(() => {
         popup.classList.add('hidden');
       }, 200);
     }
+    document.getElementById('showShare')?.setAttribute('aria-expanded', String(shouldShow));
   }
   
   // 处理分享
@@ -1433,6 +1684,39 @@ class LoveGraphApp {
         });
         break;
     }
+  }
+
+  // 移动端和窄屏使用独立分享面板，避免依赖隐藏的桌面工具栏
+  showShareSheet() {
+    const options = [
+      { platform: 'weibo', icon: 'fab fa-weibo', label: '微博' },
+      { platform: 'twitter', icon: 'fab fa-twitter', label: 'Twitter' },
+      { platform: 'wechat', icon: 'fab fa-weixin', label: '微信' },
+      { platform: 'qq', icon: 'fab fa-qq', label: 'QQ' },
+      { platform: 'copy', icon: 'fas fa-link', label: '复制链接' },
+    ];
+
+    const content = `
+      <div class="share-sheet">
+        ${options.map(option => `
+          <button type="button" class="share-option" data-share-platform="${option.platform}">
+            <i class="${option.icon}"></i>
+            <span>${Utils.escapeHtml(option.label)}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    Utils.showModal('分享到', content, [
+      { text: '关闭', class: 'btn-secondary' }
+    ]);
+
+    document.querySelectorAll('[data-share-platform]').forEach(button => {
+      button.addEventListener('click', () => {
+        this.handleShare(button.dataset.sharePlatform);
+        Utils.hideModal();
+      });
+    });
   }
   
   // 排行榜内容动画
@@ -1508,13 +1792,13 @@ class LoveGraphApp {
     
     rankingContent.innerHTML = rankings.length > 0 
       ? rankings.map((item, index) => `
-        <div class="ranking-item" data-id="${item.id}">
+        <div class="ranking-item" data-id="${Utils.escapeHtml(item.id)}">
           <span class="ranking-position ${index < 3 ? 'top-' + (index + 1) : ''}">${index + 1}</span>
           <span class="ranking-name">
             <span class="gender-indicator ${item.gender === '男' ? 'male' : 'female'}"></span>
-            ${item.id}
+            ${Utils.escapeHtml(item.id)}
           </span>
-          <span class="ranking-value">${item.value} ${item.label}</span>
+          <span class="ranking-value">${Utils.escapeHtml(item.value)} ${Utils.escapeHtml(item.label)}</span>
         </div>
       `).join('')
       : '<div class="no-data">暂无数据</div>';
@@ -1557,6 +1841,7 @@ class LoveGraphApp {
         this.toggleRanking(false);
         this.toggleComments(false);
         this.toggleSharePopup(false);
+        this.stopMay20EasterEggTimer();
         Utils.hideModal();
         break;
     }
